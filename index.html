@@ -185,10 +185,10 @@
       /* Chips nudged slightly outward from the portrait so their full text shows; design unchanged */
       /* AI Film Maker: slightly lower than its original top spot */
       .chip-a{top:14.5%;left:-34px}
-      /* Ad Campaigns: just above ear level on the right */
-      .chip-b{top:27%;right:-96px}
-      /* Developer: slightly lower, sitting near the shoulder, clear of the white shirt */
-      .chip-c{top:54%;left:-124px}
+      /* Developer (swapped): up beside the top of the head, clear of the face and eyes */
+      .chip-c{top:13%;right:-56px}
+      /* Ad Campaigns (swapped): lower left, sitting near the shoulder */
+      .chip-b{top:54%;left:-124px}
       .chip-b .chip-in{animation-delay:-1.7s}
       .chip-c .chip-in{animation-delay:-3.4s}
       @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
@@ -210,17 +210,40 @@
         .hero-actions .cta-row .btn:first-child{grid-column:1 / -1}
         .hero-actions .cta-row .btn svg{width:17px;height:17px}
         /* Photo stage: full-bleed — portrait fills the hero width edge-to-edge,
-           shoulders at the screen edges, exactly the original big eye-catching scale */
-        .stage{height:auto;min-height:0;max-height:none;aspect-ratio:1018/1025;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);margin-top:60px;flex:none}
-        .cutout{width:100.1%;height:auto;max-width:none;object-fit:contain}
-        /* Chips sit in front of the photo on mobile, slightly larger and
-           highlighted with the same colours. AI Film Maker sits in the red
-           band above the head, moved slightly down. Ad Campaigns sits on the
-           right just above ear level. Developer sits on the left near the
-           shoulder, just above the shoulder line so its full text stays readable */
-        .chip-a{top:-40px;left:0}
-        .chip-b{top:24%;right:0}
-        .chip-c{top:47%;left:0}
+           shoulders at the screen edges, exactly the original big eye-catching scale.
+           Perspective/tilt are switched off on mobile: with translateZ the chips
+           were projected past the screen edges and clipped, and the parallax
+           shift could push them over the face. Static = exactly where placed. */
+        .stage{height:auto;min-height:0;max-height:none;aspect-ratio:1018/1025;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);margin-top:60px;flex:none;perspective:none}
+        /* Flatten the 3D stack on mobile: the portrait's translateZ was
+           rendering it OVER the chips (z-index is ignored in preserve-3d).
+           Flat stacking puts the chips (z-index 5) in front of the photo again */
+        .tilt{transform:none !important;transform-style:flat}
+        .chip-float{transform:none !important;max-width:calc(100% - 24px)}
+        .cutout{width:100.1%;height:auto;max-width:none;object-fit:contain;transform:translateX(-50%)}
+        /* Chips in front of the photo, same colours and highlight, a touch
+           smaller than the oversized cut so each whole chip fits inside the
+           screen with a 12px margin — text still bold and readable */
+        .chip-in{padding:10px 14px;border-radius:14px}
+        .chip-in .n{font-size:1.08rem}
+        .chip-in .n::before{width:8px;height:8px;margin-right:7px;vertical-align:2px}
+        /* AI Film Maker: unchanged — in the red band just above the head, kept low */
+        .chip-a{top:-38px;left:12px}
+        /* Developer (swapped to the right): high beside the top of the head,
+           above ear level — its bottom edge stays well above the eyes,
+           so the face stays completely clear */
+        .chip-c{top:4.5%;right:12px;left:auto}
+        /* Ad Campaigns (swapped to the left): shoulder level, over the shirt —
+           below the chin, clear of the face, fully inside the left edge */
+        .chip-b{top:56%;left:12px;right:auto}
+        /* At shoulder level this chip sits over the bright white shirt, where
+           the light glass backing washed the white text out. Same red/black
+           family and glow, just a dark backing so the text reads clearly */
+        .chip-b .chip-in{
+          background:linear-gradient(135deg,rgba(122,0,25,.78),rgba(12,0,5,.72));
+          border-color:rgba(255,255,255,.42);
+          filter:brightness(1.05);
+        }
       }
       @media (max-width:420px){
         .wrap{padding:0 16px}
@@ -851,6 +874,14 @@
         if (!reduce && hero && tilt) {
           var tx = 0, ty = 0, cx = 0, cy = 0, rafId = null;
           function loop() {
+            if (window.innerWidth <= 900) {
+              /* Mobile: chips are placed statically inside the screen —
+                 no tilt/parallax, so nothing can push them off-edge or over the face */
+              tilt.style.transform = "";
+              layers.forEach(function (el) { el.style.transform = ""; });
+              rafId = null;
+              return;
+            }
             cx += (tx - cx) * 0.08;
             cy += (ty - cy) * 0.08;
             tilt.style.transform = "rotateY(" + (cx * 7).toFixed(2) + "deg) rotateX(" + (-cy * 6).toFixed(2) + "deg)";
