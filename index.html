@@ -187,10 +187,10 @@
       .chip-a{top:14.5%;left:-34px}
       .chip-a .chip-in{padding:13px 21px}
       .chip-a .chip-in .n{font-size:1.45rem}
-      /* Developer (swapped): up beside the top of the head, clear of the face and eyes — nudged slightly down */
-      .chip-c{top:15.5%;right:-56px}
-      /* Ad Campaigns (swapped): lower left — nudged slightly up, off the shirt/body */
-      .chip-b{top:49.5%;left:-124px}
+      /* Developer (swapped): up beside the top of the head, clear of the face and eyes — 0.2mm right, 1mm down */
+      .chip-c{top:calc(15.5% + 4px);right:-55px}
+      /* Ad Campaigns (swapped): lower left — 1.5mm up, off the shirt/body and photo */
+      .chip-b{top:calc(49.5% - 6px);left:-124px}
       .chip-b .chip-in{animation-delay:-1.7s}
       .chip-c .chip-in{animation-delay:-3.4s}
       @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
@@ -236,10 +236,10 @@
         /* Developer (swapped to the right): high beside the top of the head,
            above ear level — nudged slightly down, bottom edge still above the eyes,
            so the face stays completely clear */
-        .chip-c{top:7%;right:12px;left:auto}
-        /* Ad Campaigns (swapped to the left): nudged slightly up off the shirt/body —
+        .chip-c{top:calc(7% + 4px);right:11px;left:auto}
+        /* Ad Campaigns (swapped to the left): 1.5mm up so it does not cover the photo/shirt —
            below the chin, clear of the face, fully inside the left edge */
-        .chip-b{top:51%;left:12px;right:auto}
+        .chip-b{top:calc(51% - 6px);left:12px;right:auto}
         /* At shoulder level this chip sits over the bright white shirt, where
            the light glass backing washed the white text out. Same red/black
            family and glow, just a dark backing so the text reads clearly */
