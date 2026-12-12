@@ -183,12 +183,14 @@
       .chip-in .n::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--hot);margin-right:8px;vertical-align:3px;box-shadow:0 0 14px var(--hot),0 0 6px var(--hot)}
       .chip-in .l{font-size:.76rem;font-weight:600;color:var(--muted);letter-spacing:.03em;white-space:nowrap}
       /* Chips nudged slightly outward from the portrait so their full text shows; design unchanged */
-      /* AI Film Maker: slightly lower than its original top spot */
+      /* AI Film Maker: slightly lower than its original top spot, and just a touch bigger than the others */
       .chip-a{top:14.5%;left:-34px}
-      /* Developer (swapped): up beside the top of the head, clear of the face and eyes */
-      .chip-c{top:13%;right:-56px}
-      /* Ad Campaigns (swapped): lower left, sitting near the shoulder */
-      .chip-b{top:54%;left:-124px}
+      .chip-a .chip-in{padding:13px 21px}
+      .chip-a .chip-in .n{font-size:1.45rem}
+      /* Developer (swapped): up beside the top of the head, clear of the face and eyes — nudged slightly down */
+      .chip-c{top:15.5%;right:-56px}
+      /* Ad Campaigns (swapped): lower left — nudged slightly up, off the shirt/body */
+      .chip-b{top:49.5%;left:-124px}
       .chip-b .chip-in{animation-delay:-1.7s}
       .chip-c .chip-in{animation-delay:-3.4s}
       @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
@@ -227,15 +229,17 @@
         .chip-in{padding:10px 14px;border-radius:14px}
         .chip-in .n{font-size:1.08rem}
         .chip-in .n::before{width:8px;height:8px;margin-right:7px;vertical-align:2px}
-        /* AI Film Maker: unchanged — in the red band just above the head, kept low */
+        /* AI Film Maker: in the red band just above the head, kept low — just a touch bigger than the others */
         .chip-a{top:-38px;left:12px}
+        .chip-a .chip-in{padding:11px 16px}
+        .chip-a .chip-in .n{font-size:1.18rem}
         /* Developer (swapped to the right): high beside the top of the head,
-           above ear level — its bottom edge stays well above the eyes,
+           above ear level — nudged slightly down, bottom edge still above the eyes,
            so the face stays completely clear */
-        .chip-c{top:4.5%;right:12px;left:auto}
-        /* Ad Campaigns (swapped to the left): shoulder level, over the shirt —
+        .chip-c{top:7%;right:12px;left:auto}
+        /* Ad Campaigns (swapped to the left): nudged slightly up off the shirt/body —
            below the chin, clear of the face, fully inside the left edge */
-        .chip-b{top:56%;left:12px;right:auto}
+        .chip-b{top:51%;left:12px;right:auto}
         /* At shoulder level this chip sits over the bright white shirt, where
            the light glass backing washed the white text out. Same red/black
            family and glow, just a dark backing so the text reads clearly */
