@@ -206,20 +206,24 @@
         .hero-actions .cta-row .btn{width:100%;padding:12px 12px;font-size:.92rem;line-height:1.25}
         .hero-actions .cta-row .btn:first-child{grid-column:1 / -1}
         .hero-actions .cta-row .btn svg{width:17px;height:17px}
-        /* Photo stage: upper-center, ~45–55% down the hero, clearly above the fold */
-        .stage{height:46svh;min-height:300px;max-height:400px;margin-top:16px;width:100%;flex:none}
-        .cutout{height:84%;max-width:92vw;object-fit:contain}
-        .chip-a{top:4%;left:-24px}
-        .chip-b{top:33%;right:-24px}
-        .chip-c{top:47%;left:-30px}
+        /* Photo stage: full-bleed — portrait fills the hero width edge-to-edge,
+           shoulders at the screen edges, exactly the original big eye-catching scale */
+        .stage{height:auto;min-height:0;max-height:none;aspect-ratio:1018/1025;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);margin-top:10px;flex:none}
+        .cutout{width:100.1%;height:auto;max-width:none;object-fit:contain}
+        .chip-in{padding:7px 10px;border-radius:12px}
+        .chip-in .n{font-size:.78rem}
+        .chip-a{top:1%;left:2px}
+        .chip-a .n{font-size:.7rem}
+        .chip-b{top:36%;right:2px}
+        .chip-c{top:47%;left:2px}
       }
       @media (max-width:420px){
         .wrap{padding:0 16px}
         .hero h1{font-size:clamp(1.92rem,9.8vw,2.35rem)}
-        .chip-in{padding:8px 10px}
-        .chip-in .n{font-size:.9rem}
+        .chip-in{padding:7px 9px}
+        .chip-in .n{font-size:.78rem}
         .chip-in .l{font-size:.68rem}
-        .stage{height:44svh;min-height:285px;max-height:360px;margin-top:12px}
+        .stage{height:auto;min-height:0;max-height:none;margin-top:8px}
       }
       @media (max-width:640px){
         .topbar-in{gap:8px}
@@ -564,10 +568,6 @@
               <div class="skill">
                 <div class="skill-top"><span class="name">Software Development</span></div>
                 <p>Practical software for real business problems, built simply so it is easy to use every day.</p>
-              </div>
-              <div class="skill">
-                <div class="skill-top"><span class="name">E-Commerce Platforms</span></div>
-                <p>Online stores with product listings, ordering and an admin panel, so you can manage sales without the headache.</p>
               </div>
               <div class="skill">
                 <div class="skill-top"><span class="name">Prompt Engineer</span></div>
